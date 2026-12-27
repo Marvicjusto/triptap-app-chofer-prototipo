@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#000"><title>TripTap · App del chofer</title><link rel="icon" href="img/fav.png">
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#000"><title>TripTap · Prototipo</title><link rel="icon" href="img/fav.png">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -143,11 +143,21 @@ body.mopen #menu{width:86vw;max-width:340px;box-shadow:0 0 0 100vmax rgba(0,0,0,
 #menu a.on{background:#7a4dff;color:#fff}
 #mclose{display:none;margin:0 0 16px auto;height:36px;padding:0 16px;border-radius:18px;border:0;background:rgba(255,255,255,.12);color:#fff;font:600 14px Figtree}
 body.mopen #mclose{display:block}
+.secret{cursor:default;-webkit-user-select:none;user-select:none;padding:8px 10px;margin:-8px -10px}
+#pad{display:none;position:absolute;inset:0;z-index:50;background:#07060f;flex-direction:column;align-items:center;justify-content:center;font-family:Figtree,sans-serif;color:#fff}
+#pad.open{display:flex}
+#pad .pt{font:700 20px "Red Hat Display",sans-serif}
+#pad .pdots{display:flex;gap:16px;margin-top:24px}#pad .pdots i{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.5)}#pad .pdots i.on{background:#7a4dff;border-color:#7a4dff}
+#pad .perr{height:20px;margin-top:12px;font-size:14px;color:#ff5a7a}
+#pad .pkeys{display:grid;grid-template-columns:repeat(3,80px);gap:16px;margin-top:16px}
+#pad .pkeys button{height:80px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#fff;font:600 28px "Red Hat Display",sans-serif}
+#pad .pkeys button:disabled{background:none}
+#pad .pcancel{margin-top:28px;height:48px;padding:0 24px;border:0;background:none;color:#9d98bd;font:700 16px Figtree}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gr" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f058fb"/><stop offset="1" stop-color="#4dbafd"/></linearGradient><filter id="gl0"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
 <div id="out"></div>
 <script>
-const I={"home": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "car": "<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\" /> <circle cx=\"7\" cy=\"17\" r=\"2\" /> <path d=\"M9 17h6\" /> <circle cx=\"17\" cy=\"17\" r=\"2\" />", "chart": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /> <circle cx=\"12\" cy=\"7\" r=\"4\" />", "ads": "<path d=\"M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\" /> <path d=\"M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14\" /> <path d=\"M8 6v8\" />", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />", "bank": "<path d=\"M10 18v-7\" /> <path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\" /> <path d=\"M14 18v-7\" /> <path d=\"M18 18v-7\" /> <path d=\"M3 22h18\" /> <path d=\"M6 18v-7\" />", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />", "fp": "<path d=\"M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4\" /> <path d=\"M14 13.12c0 2.38 0 6.38-1 8.88\" /> <path d=\"M17.29 21.02c.12-.6.43-2.3.5-3.02\" /> <path d=\"M2 12a10 10 0 0 1 18-6\" /> <path d=\"M2 16h.01\" /> <path d=\"M21.8 16c.2-2 .131-5.354 0-6\" /> <path d=\"M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2\" /> <path d=\"M8.65 22c.21-.66.45-1.32.57-2\" /> <path d=\"M9 6.8a6 6 0 0 1 9 5.2v2\" />", "face": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" /> <path d=\"M8 14s1.5 2 4 2 4-2 4-2\" /> <path d=\"M9 9h.01\" /> <path d=\"M15 9h.01\" />", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "mail": "<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\" /> <rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" />", "card": "<rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\" /> <line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\" /> <path d=\"M6 14h2\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "back": "<path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" />", "chev": "<path d=\"m9 18 6-6-6-6\" />", "down": "<path d=\"m6 9 6 6 6-6\" />", "refresh": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />", "pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" />", "play": "<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" />", "qr": "<rect width=\"5\" height=\"5\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"5\" height=\"5\" x=\"16\" y=\"3\" rx=\"1\" /> <rect width=\"5\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" /> <path d=\"M21 16h-3a2 2 0 0 0-2 2v3\" /> <path d=\"M21 21v.01\" /> <path d=\"M12 7v3a2 2 0 0 1-2 2H7\" /> <path d=\"M3 12h.01\" /> <path d=\"M12 3h.01\" /> <path d=\"M12 16v.01\" /> <path d=\"M16 12h1\" /> <path d=\"M21 12v.01\" /> <path d=\"M12 21v-1\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" />", "help": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" /> <path d=\"M12 17h.01\" />", "gift": "<path d=\"M12 7v14\" /> <path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\" /> <path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\" /> <rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\" />", "heart": "<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\" />", "nfc": "<path d=\"M6 8.32a7.43 7.43 0 0 1 0 7.36\" /> <path d=\"M9.46 6.21a11.76 11.76 0 0 1 0 11.58\" /> <path d=\"M12.91 4.1a15.91 15.91 0 0 1 .01 15.8\" /> <path d=\"M16.37 2a20.16 20.16 0 0 1 0 20\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "cal": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />", "tablet": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" ry=\"2\" /> <line x1=\"12\" x2=\"12.01\" y1=\"18\" y2=\"18\" />", "video": "<path d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\" /> <rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\" />", "img": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /> <circle cx=\"9\" cy=\"9\" r=\"2\" /> <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />", "doc": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" />", "shield": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"m9 12 2 2 4-4\" />", "whats": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\" />", "key": "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\" /> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />", "trend": "<path d=\"M16 7h6v6\" /> <path d=\"m22 7-8.5 8.5-5-5L2 17\" />", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <circle cx=\"12\" cy=\"12\" r=\"6\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "phone": "<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" ry=\"2\" /> <path d=\"M12 18h.01\" />", "link": "<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\" /> <path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\" /> <path d=\"m9 15 6-6\" />", "download": "<path d=\"M12 15V3\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <path d=\"m7 10 5 5 5-5\" />", "bell": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\" /> <path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\" />", "logout": "<path d=\"m16 17 5-5-5-5\" /> <path d=\"M21 12H9\" /> <path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" />", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />", "upload": "<path d=\"M12 3v12\" /> <path d=\"m17 8-5-5-5 5\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />", "xc": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m15 9-6 6\" /> <path d=\"m9 9 6 6\" />", "receipt": "<path d=\"M12 17V7\" /> <path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\" /> <path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\" />", "building": "<path d=\"M10 12h4\" /> <path d=\"M10 8h4\" /> <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /> <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" /> <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" />", "send": "<path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\" /> <path d=\"M20.7 3.3 9.34 14.66\" />", "route": "<path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15\" /> <circle cx=\"18\" cy=\"19\" r=\"3\" /> <circle cx=\"6\" cy=\"5\" r=\"3\" />", "mapin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" />", "clover": "<path d=\"M16.17 7.83 2 22\" /> <path d=\"M4.02 12a2.827 2.827 0 1 1 3.81-4.17A2.827 2.827 0 1 1 12 4.02a2.827 2.827 0 1 1 4.17 3.81A2.827 2.827 0 1 1 19.98 12a2.827 2.827 0 1 1-3.81 4.17A2.827 2.827 0 1 1 12 19.98a2.827 2.827 0 1 1-4.17-3.81A1 1 0 1 1 4 12\" /> <path d=\"m7.83 7.83 8.34 8.34\" />", "ticket": "<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\" /> <path d=\"M13 5v2\" /> <path d=\"M13 17v2\" /> <path d=\"M13 11v2\" />", "scan": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" /> <path d=\"M7 12h10\" />", "qrc": "<rect width=\"5\" height=\"5\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"5\" height=\"5\" x=\"16\" y=\"3\" rx=\"1\" /> <rect width=\"5\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" /> <path d=\"M21 16h-3a2 2 0 0 0-2 2v3\" /> <path d=\"M21 21v.01\" /> <path d=\"M12 7v3a2 2 0 0 1-2 2H7\" /> <path d=\"M3 12h.01\" /> <path d=\"M12 3h.01\" /> <path d=\"M12 16v.01\" /> <path d=\"M16 12h1\" /> <path d=\"M21 12v.01\" /> <path d=\"M12 21v-1\" />", "sparkles": "<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /> <path d=\"M20 2v4\" /> <path d=\"M22 4h-4\" /> <circle cx=\"4\" cy=\"20\" r=\"2\" />", "shieldp": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"M9 12h6\" /> <path d=\"M12 9v6\" />", "fuel": "<path d=\"M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5\" /> <path d=\"M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16\" /> <path d=\"M2 21h13\" /> <path d=\"M3 9h11\" />", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\" />", "droplet": "<path d=\"M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7\" />", "disc": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "heartp": "<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\" /> <path d=\"M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\" />", "flash": "<path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\" />"};
+const I={"home": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "car": "<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\" /> <circle cx=\"7\" cy=\"17\" r=\"2\" /> <path d=\"M9 17h6\" /> <circle cx=\"17\" cy=\"17\" r=\"2\" />", "chart": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /> <circle cx=\"12\" cy=\"7\" r=\"4\" />", "ads": "<path d=\"M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\" /> <path d=\"M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14\" /> <path d=\"M8 6v8\" />", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />", "bank": "<path d=\"M10 18v-7\" /> <path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\" /> <path d=\"M14 18v-7\" /> <path d=\"M18 18v-7\" /> <path d=\"M3 22h18\" /> <path d=\"M6 18v-7\" />", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />", "fp": "<path d=\"M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4\" /> <path d=\"M14 13.12c0 2.38 0 6.38-1 8.88\" /> <path d=\"M17.29 21.02c.12-.6.43-2.3.5-3.02\" /> <path d=\"M2 12a10 10 0 0 1 18-6\" /> <path d=\"M2 16h.01\" /> <path d=\"M21.8 16c.2-2 .131-5.354 0-6\" /> <path d=\"M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2\" /> <path d=\"M8.65 22c.21-.66.45-1.32.57-2\" /> <path d=\"M9 6.8a6 6 0 0 1 9 5.2v2\" />", "face": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" /> <path d=\"M8 14s1.5 2 4 2 4-2 4-2\" /> <path d=\"M9 9h.01\" /> <path d=\"M15 9h.01\" />", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "mail": "<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\" /> <rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" />", "card": "<rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\" /> <line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\" /> <path d=\"M6 14h2\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "back": "<path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" />", "chev": "<path d=\"m9 18 6-6-6-6\" />", "down": "<path d=\"m6 9 6 6 6-6\" />", "refresh": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />", "pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" />", "play": "<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" />", "qr": "<rect width=\"5\" height=\"5\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"5\" height=\"5\" x=\"16\" y=\"3\" rx=\"1\" /> <rect width=\"5\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" /> <path d=\"M21 16h-3a2 2 0 0 0-2 2v3\" /> <path d=\"M21 21v.01\" /> <path d=\"M12 7v3a2 2 0 0 1-2 2H7\" /> <path d=\"M3 12h.01\" /> <path d=\"M12 3h.01\" /> <path d=\"M12 16v.01\" /> <path d=\"M16 12h1\" /> <path d=\"M21 12v.01\" /> <path d=\"M12 21v-1\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" />", "help": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" /> <path d=\"M12 17h.01\" />", "gift": "<path d=\"M12 7v14\" /> <path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\" /> <path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\" /> <rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\" />", "heart": "<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\" />", "nfc": "<path d=\"M6 8.32a7.43 7.43 0 0 1 0 7.36\" /> <path d=\"M9.46 6.21a11.76 11.76 0 0 1 0 11.58\" /> <path d=\"M12.91 4.1a15.91 15.91 0 0 1 .01 15.8\" /> <path d=\"M16.37 2a20.16 20.16 0 0 1 0 20\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "cal": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />", "tablet": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" ry=\"2\" /> <line x1=\"12\" x2=\"12.01\" y1=\"18\" y2=\"18\" />", "video": "<path d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\" /> <rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\" />", "img": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /> <circle cx=\"9\" cy=\"9\" r=\"2\" /> <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />", "doc": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" />", "shield": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"m9 12 2 2 4-4\" />", "whats": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\" />", "key": "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\" /> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />", "trend": "<path d=\"M16 7h6v6\" /> <path d=\"m22 7-8.5 8.5-5-5L2 17\" />", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <circle cx=\"12\" cy=\"12\" r=\"6\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "phone": "<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" ry=\"2\" /> <path d=\"M12 18h.01\" />", "link": "<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\" /> <path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\" /> <path d=\"m9 15 6-6\" />", "download": "<path d=\"M12 15V3\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <path d=\"m7 10 5 5 5-5\" />", "bell": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\" /> <path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\" />", "logout": "<path d=\"m16 17 5-5-5-5\" /> <path d=\"M21 12H9\" /> <path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" />", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />", "upload": "<path d=\"M12 3v12\" /> <path d=\"m17 8-5-5-5 5\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />", "xc": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m15 9-6 6\" /> <path d=\"m9 9 6 6\" />", "receipt": "<path d=\"M12 17V7\" /> <path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\" /> <path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\" />", "building": "<path d=\"M10 12h4\" /> <path d=\"M10 8h4\" /> <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /> <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" /> <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" />", "send": "<path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\" /> <path d=\"M20.7 3.3 9.34 14.66\" />", "route": "<path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15\" /> <circle cx=\"18\" cy=\"19\" r=\"3\" /> <circle cx=\"6\" cy=\"5\" r=\"3\" />", "mapin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" />", "clover": "<path d=\"M16.17 7.83 2 22\" /> <path d=\"M4.02 12a2.827 2.827 0 1 1 3.81-4.17A2.827 2.827 0 1 1 12 4.02a2.827 2.827 0 1 1 4.17 3.81A2.827 2.827 0 1 1 19.98 12a2.827 2.827 0 1 1-3.81 4.17A2.827 2.827 0 1 1 12 19.98a2.827 2.827 0 1 1-4.17-3.81A1 1 0 1 1 4 12\" /> <path d=\"m7.83 7.83 8.34 8.34\" />", "ticket": "<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\" /> <path d=\"M13 5v2\" /> <path d=\"M13 17v2\" /> <path d=\"M13 11v2\" />", "scan": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" /> <path d=\"M7 12h10\" />", "qrc": "<rect width=\"5\" height=\"5\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"5\" height=\"5\" x=\"16\" y=\"3\" rx=\"1\" /> <rect width=\"5\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" /> <path d=\"M21 16h-3a2 2 0 0 0-2 2v3\" /> <path d=\"M21 21v.01\" /> <path d=\"M12 7v3a2 2 0 0 1-2 2H7\" /> <path d=\"M3 12h.01\" /> <path d=\"M12 3h.01\" /> <path d=\"M12 16v.01\" /> <path d=\"M16 12h1\" /> <path d=\"M21 12v.01\" /> <path d=\"M12 21v-1\" />", "sparkles": "<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /> <path d=\"M20 2v4\" /> <path d=\"M22 4h-4\" /> <circle cx=\"4\" cy=\"20\" r=\"2\" />", "shieldp": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"M9 12h6\" /> <path d=\"M12 9v6\" />", "fuel": "<path d=\"M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5\" /> <path d=\"M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16\" /> <path d=\"M2 21h13\" /> <path d=\"M3 9h11\" />", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\" />", "droplet": "<path d=\"M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7\" />", "disc": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "heartp": "<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\" /> <path d=\"M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\" />", "flash": "<path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\" />", "pause": "<rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" /> <rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" />"};
 const s=(n)=>`<svg viewBox="0 0 24 24">${I[n]}</svg>`;
 const ic=(n,c='')=>`<span class="ic ${c}">${s(n)}</span>`;
 const gl=(n,c)=>`<span class="glow ${c}">${s(n)}</span>`;
@@ -437,26 +447,25 @@ add('s16',`${TOP('CT')}
  <div style="display:flex;justify-content:space-around;margin-top:16px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
   ${[['car','c','64','Taxis'],['qr','p','118','Toques QR'],['eye','v','92%','Vistas completas']].map(([i,c,v,l])=>`<div style="text-align:center">${ic(i,c)}<b style="display:block;font:600 22px var(--hd);margin-top:8px">${v}</b><span class="m" style="font-size:12px">${l}</span></div>`).join('')}
  </div>
+ <div class="row" style="border:0;padding:12px 0 0">${gl('sparkles','a')}<div class="tx"><b>Agrega Aeropuerto PUJ</b><span>La zona con más vistas</span></div><b class="t48" style="font-size:14px;color:#c7b6ff">Agregar</b></div>
  <div class="lbl" style="margin-top:20px">Tus campañas</div>
  <div class="row">${gl('video','p')}<div class="tx"><b>Excursión Isla Saona</b><span><span class="dot" style="display:inline-block;background:var(--grn);margin-right:8px"></span>Activa · termina el 18 de enero</span></div>${ic('chev','m')}</div>
- <div class="row">${gl('qr','c')}<div class="tx"><b>Promo fin de año</b><span><span class="dot" style="display:inline-block;background:var(--amb);margin-right:8px"></span>En revisión · empieza el 2 de enero</span></div>${ic('chev','m')}</div>
 </div><div class="fab">${s('plus')}Nueva campaña</div>${NAVA('Inicio')}`);
 
 add('s17',`${BACK('Nueva campaña','<span class="m" style="font-size:14px;font-weight:700">1 de 4</span>')}
 <div class="ct full">
  <div class="bar" style="height:4px"><i style="width:25%"></i></div>
- <div class="fld" style="margin-top:24px"><div class="l">Nombre de la campaña</div><div class="vv">Tours de verano</div></div>
- <div class="lbl" style="margin-top:28px">Formato</div>
- <div style="display:flex;justify-content:space-between;margin-top:16px">
-  ${[['video','p','Video HD',1],['qr','c','Banner con QR',0],['doc','t','Editorial',0]].map(([i,c,l,on])=>`<div style="display:flex;flex-direction:column;align-items:center;gap:12px;width:100px;font-size:14px;font-weight:700;color:${on?'var(--ink)':'var(--mute)'}"><span class="glow ${c}" style="width:60px;height:60px;${on?'box-shadow:0 0 0 2px currentColor':''}">${s(i)}</span>${l}</div>`).join('')}
+ <div class="fld" style="margin-top:20px"><div class="l">Nombre de la campaña</div><div class="vv">Tours de verano</div></div>
+ <div class="lbl" style="margin-top:24px">Formato</div>
+ <div style="display:flex;justify-content:space-between;margin-top:12px">
+  ${[['video','p','Video HD',1],['qr','c','Banner con QR',0],['doc','t','Editorial',0]].map(([i,c,l,on])=>`<div style="display:flex;flex-direction:column;align-items:center;gap:8px;width:100px;font-size:14px;font-weight:700;color:${on?'var(--ink)':'var(--mute)'}"><span class="glow ${c}" style="width:56px;height:56px;${on?'box-shadow:0 0 0 2px currentColor':''}">${s(i)}</span>${l}</div>`).join('')}
  </div>
- <div class="lbl" style="margin-top:32px">Presupuesto del anuncio</div>
- <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:12px;padding-bottom:12px;border-bottom:2px solid var(--amb)">
-  <div class="big"><small>US$</small>350.00</div>
- </div>
- <div class="note">${gl('alert','a')}<div><b>El mínimo por anuncio es US$ 500.00</b><span>Sube el presupuesto para seguir. Con US$ 500.00 tu anuncio sale unas 9,000 veces.</span></div></div>
- <div style="position:absolute;bottom:28px;left:0;right:0"><div class="btn off">Continuar</div></div>
+ <div class="lbl" style="margin-top:24px">Elige tu presupuesto</div>
+ ${[['500','9,000 vistas','2 semanas',0,''],['1,000','18,000 vistas','4 semanas',1,'Recomendado'],['1,500','27,000 vistas','6 semanas',0,'']].map(([m,v,d,on,tag])=>`<div class="row" style="padding:12px 0"><span style="width:24px;height:24px;border-radius:50%;flex:none;border:2px solid ${on?'#7a4dff':'rgba(255,255,255,.3)'};display:grid;place-items:center">${on?'<i style="width:12px;height:12px;border-radius:50%;background:#7a4dff"></i>':''}</span><div class="tx"><b style="font:700 20px var(--hd)">US$ ${m}</b><span>${v} · ${d}</span></div>${tag?`<b style="font-size:13px;color:#c7b6ff">${tag}</b>`:''}</div>`).join('')}
+ <div class="row" style="padding:12px 0;border:0">${gl('plus','p')}<div class="tx"><b>Escribir otro monto</b><span>Desde US$ 500</span></div></div>
+ <div style="position:absolute;bottom:28px;left:0;right:0"><div class="btn">Continuar con US$ 1,000</div></div>
 </div>`);
+
 
 add('s18',`${BACK('Nueva campaña','<span class="m" style="font-size:14px;font-weight:700">3 de 4</span>')}
 <div class="ct full">
@@ -478,15 +487,15 @@ add('s19',`${BACK('Nueva campaña','<span class="m" style="font-size:14px;font-w
  <div style="margin-top:8px">
   <div class="row">${ic('video','p')}<div class="tx"><span style="margin:0">Formato</span></div><b>Video HD · 15 s</b></div>
   <div class="row">${ic('pin','c')}<div class="tx"><span style="margin:0">Zonas</span></div><b>Bávaro, Punta Cana, PUJ</b></div>
-  <div class="row">${ic('cal','t')}<div class="tx"><span style="margin:0">Duración</span></div><b>4 semanas · 27,000 vistas</b></div>
+  <div class="row">${ic('cal','t')}<div class="tx"><span style="margin:0">Duración</span></div><b>4 semanas · 18,000 vistas</b></div>
  </div>
- <div class="lbl" style="margin-top:20px">Total</div><div class="big" style="margin-top:8px"><small>US$</small>1,500<i>.00</i></div>
+ <div class="lbl" style="margin-top:20px">Total</div><div class="big" style="margin-top:8px"><small>US$</small>1,000<i>.00</i></div>
  <div class="card3d" style="width:288px;margin:20px 36px 0;padding:20px 24px">
-  <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:700">Coral Tours</span><b style="font:800 italic 20px var(--hd);letter-spacing:.02em">VISA</b></div>
+  <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:700">Coral Tours</span><img src="img/logos/visa-w.svg" style="height:36px;margin:-10px 0"></div>
   <div style="font:500 19px var(--hd);letter-spacing:.14em;margin-top:24px">•••• •••• 7710</div>
   <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:rgba(255,255,255,.85)"><span>Tarjeta de la empresa</span><b class="t48" style="color:#fff">Cambiar</b></div>
  </div>
- <div style="position:absolute;bottom:28px;left:0;right:0"><div class="btn">${s('lock')}Pagar US$ 1,500.00</div><p class="hint" style="text-align:center;margin-top:12px">Tu anuncio sale después de una revisión rápida.</p></div>
+ <div style="position:absolute;bottom:28px;left:0;right:0"><div class="btn">${s('lock')}Pagar US$ 1,000.00</div><p class="hint" style="text-align:center;margin-top:12px">Tu anuncio sale después de una revisión rápida.</p></div>
 </div>`);
 
 add('s20',`${TOP('CT')}
@@ -646,7 +655,7 @@ add('s31',`<div class="ct full" style="top:120px;text-align:center">
  <p class="sub">TripTap revisa el anuncio y te avisa cuando empiece a salir en las tabletas.</p>
  <div style="margin-top:28px;text-align:left;border-top:1px solid var(--line)">
   <div class="row"><div class="tx"><span style="margin:0">Campaña</span></div><b>Tours de verano</b></div>
-  <div class="row"><div class="tx"><span style="margin:0">Pagaste</span></div><b>US$ 1,500.00 · Visa •• 7710</b></div>
+  <div class="row"><div class="tx"><span style="margin:0">Pagaste</span></div><b>US$ 1,000.00 · Visa •• 7710</b></div>
   <div class="row"><div class="tx"><span style="margin:0">Empieza</span></div><b>2 de enero</b></div>
  </div>
  <div style="position:absolute;bottom:28px;left:0;right:0"><div class="btn">Ver mis campañas</div></div>
@@ -669,7 +678,7 @@ add('s33',`${BACK('Pagos y facturas')}
  <div class="lbl">Pagado este año</div>
  <div class="big" style="margin-top:12px"><small>US$</small>3,000<i>.00</i></div>
  <div class="row" style="margin-top:20px;border-top:1px solid var(--line)">
-  <div style="width:64px;height:40px;border-radius:8px;flex:none;background:#6a45e8;display:flex;align-items:flex-end;padding:4px 8px;font:800 italic 11px var(--hd)">VISA</div>
+  <div style="width:64px;height:40px;border-radius:8px;flex:none;background:#6a45e8;display:flex;align-items:flex-end;padding:0 6px;font:800 italic 11px var(--hd)"><img src="img/logos/visa-w.svg" style="height:26px;margin-bottom:-4px"></div>
   <div class="tx"><b>Visa •••• 7710</b><span>Tarjeta de la empresa</span></div><b class="p t48" style="font-size:14px">Cambiar</b></div>
  <div class="lbl" style="margin-top:28px">Facturas</div>
  ${[['Excursión Isla Saona','2 de enero','1,500.00'],['Promo Semana Santa','3 de abril','500.00'],['Catamarán al atardecer','1 de marzo','1,000.00']].map(([b,d,v])=>`<div class="row">${gl('receipt','v')}<div class="tx"><b>${b}</b><span>${d} · US$ ${v}</span></div><span class="ic m t48">${s('download')}</span></div>`).join('')}
@@ -841,13 +850,76 @@ add('s45',`<div class="ct full" style="top:120px;text-align:center">
  <div style="position:absolute;bottom:28px;left:0;right:0"><div class="btn">${s('refresh')}Intentar de nuevo</div><div class="btn2" style="margin-top:12px">${WA}Escribir a soporte</div></div>
 </div>`);
 
+
+add('s46',`${BACK('')}
+<div class="ct full">
+ <img src="img/wordmark.png" style="height:30px"><div style="font:800 12px var(--hd);letter-spacing:.32em;color:var(--pink);margin-top:8px">ANUNCIANTES</div>
+ <h1 style="margin-top:28px">Entra a tu <span class="ac">cuenta</span></h1>
+ <p class="sub">Mira tus campañas y crea anuncios para las tabletas de los taxis.</p>
+ <div class="fld" style="margin-top:28px"><div class="l">Correo de la empresa</div><div class="vv">${ic('mail')}ana@coraltours.com</div></div>
+ <div class="fld on"><div class="l">Contraseña</div><div class="vv">${ic('lock')}<span style="letter-spacing:.2em">••••••••••</span><span class="e t48">${ic('eye')}</span></div></div>
+ <div style="display:flex;justify-content:flex-end;margin-top:16px;min-height:48px;align-items:center"><div style="font-size:14px;font-weight:700;color:var(--mute)" class="t48">¿Olvidaste tu contraseña?</div></div>
+ <div style="position:absolute;bottom:28px;left:0;right:0">
+  <div class="btn">Entrar</div>
+  <div class="lnk" style="margin-top:12px"><span style="color:var(--mute);font-weight:600">¿No tienes cuenta?</span>&nbsp;Crear cuenta</div>
+ </div>
+</div>`);
+
+add('s47',`${BACK('Campaña')}
+<div class="ct full">
+ <h1 style="font-size:26px">Excursión Isla Saona</h1>
+ <div class="ok g" style="margin-top:8px"><span class="dot" style="background:var(--grn)"></span>Activa · termina el 18 de enero</div>
+ <div class="lbl" style="margin-top:24px">Presupuesto usado</div>
+ <div style="display:flex;align-items:baseline;gap:8px;margin-top:8px"><div class="big" style="font-size:36px"><small>US$</small>380</div><span class="m" style="font-size:15px;font-weight:600">de US$ 1,500</span></div>
+ <div class="bar" style="height:8px;margin-top:12px"><i style="width:25%"></i></div>
+ <div style="display:flex;justify-content:space-between;margin-top:24px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  ${[['pause','a','Pausar'],['plus','p','Agregar dinero'],['copy','c','Duplicar']].map(([i,c,l])=>`<div class="qa" style="display:flex;flex-direction:column;align-items:center;gap:8px;width:104px;font-size:13px;font-weight:700">${gl(i,c)}${l}</div>`).join('')}
+ </div>
+ <div class="row">${gl('chart','v')}<div class="tx"><b>Ver resultados</b><span>48,210 vistas · 1,204 toques QR</span></div>${ic('chev','m')}</div>
+ <div class="row">${gl('video','p')}<div class="tx"><b>Cambiar el anuncio</b><span>tours-de-verano.mp4 · pasa por revisión</span></div>${ic('chev','m')}</div>
+ <div class="row">${gl('pin','t')}<div class="tx"><b>Zonas y horario</b><span>Bávaro, Punta Cana y PUJ</span></div>${ic('chev','m')}</div>
+</div>`);
+
+add('s48',`<div class="ct full" style="top:112px;text-align:center">
+ ${BIG('alert','a')}
+ <h1 style="margin-top:28px;font-size:28px">Tu anuncio necesita un cambio</h1>
+ <p class="sub">TripTap lo revisó y todavía no puede salir en las tabletas.</p>
+ <div style="margin-top:24px;text-align:left;border-top:1px solid var(--line)">
+  <div class="row">${gl('qr','c')}<div class="tx"><b>El código QR no se lee</b><span>Hazlo más grande, por lo menos de 4 × 4 cm.</span></div></div>
+  <div class="row">${gl('doc','t')}<div class="tx"><b>El texto es muy pequeño</b><span>El pasajero lo ve desde el asiento de atrás.</span></div></div>
+ </div>
+ <p class="hint" style="margin-top:16px;text-align:left">No se te cobra nada hasta que el anuncio salga.</p>
+ <div style="position:absolute;bottom:28px;left:0;right:0"><div class="btn">${s('upload')}Subir otro anuncio</div><div class="btn2" style="margin-top:12px">${WA}Hablar con TripTap</div></div>
+</div>`);
+
+add('s49',`${BACK('Notificaciones')}
+<div class="ct full">
+ <div class="lbl">Hoy</div>
+ ${[['check','g','Tu anuncio fue aprobado','Promo fin de año sale el 2 de enero'],['alert','a','Te queda poco presupuesto','Excursión Isla Saona: US$ 120 por gastar'],['chart','v','Resumen de la semana','12,480 vistas · 310 toques QR']].map(([i,c,b,d])=>`<div class="row">${gl(i,c)}<div class="tx"><b>${b}</b><span>${d}</span></div></div>`).join('')}
+ <div class="lbl" style="margin-top:24px">Esta semana</div>
+ ${[['xc','rd','Tu anuncio necesita un cambio','Catamarán al atardecer · el QR no se lee'],['receipt','c','Pago recibido','US$ 1,500.00 · factura lista'],['sparkles','a','Recomendación','Agrega Aeropuerto PUJ a tus zonas']].map(([i,c,b,d])=>`<div class="row">${gl(i,c)}<div class="tx"><b>${b}</b><span>${d}</span></div></div>`).join('')}
+</div>`);
+
+add('s50',`${BACK('Otro monto')}
+<div class="ct full">
+ <div class="lbl">Presupuesto del anuncio</div>
+ <div style="display:flex;align-items:flex-end;margin-top:12px;padding-bottom:12px;border-bottom:2px solid var(--amb)">
+  <div class="big"><small>US$</small>350.00</div>
+ </div>
+ <div class="note">${gl('alert','a')}<div><b>El mínimo por anuncio es US$ 500.00</b><span>Sube el monto para seguir. Con US$ 500.00 tu anuncio sale unas 9,000 veces.</span></div></div>
+ <div style="position:absolute;bottom:28px;left:0;right:0"><div class="btn off">Continuar</div></div>
+</div>`);
+
 document.getElementById('out').outerHTML=S.join('');
 </script>
 <script>(function(){
-const DRIVER=['s01','s02','s22','s04','s03','s21','s23','s05','s06','s14','s07','s08','s45','s24','s09','s10','s25','s11','s12','s13','s26','s27','s28','s15','s35','s36','s43','s37','s38','s39','s40','s44','s42','s41'];
-const GROUPS=[['Entrar y registro',['s01','s02','s22','s04','s03','s21']],['Inicio',['s23','s05','s06','s14']],['Viajes',['s07','s08','s45','s24','s09','s10','s25']],['Ganancias',['s11','s12','s13','s26']],['Cuenta',['s27','s28','s15']],['Lucky Ride',['s35','s36','s43','s37','s38','s39','s40','s44']],['Promos',['s42','s41']]];
-const N={s01:'Entrar con huella o rostro',s02:'Entrar con contraseña',s03:'Únete como conductor',s04:'Cambiar contraseña',s05:'Inicio del conductor',s06:'Vincular el POS del taxi',s07:'Nuevo viaje',s08:'Viaje en curso: paga en el POS',s09:'Viaje cobrado',s10:'Historial de viajes',s11:'Ganancias',s12:'Retirar dinero',s13:'Retiro bloqueado',s14:'Cuenta registrada',s15:'Perfil',s16:'Inicio del anunciante',s17:'Formato y presupuesto mínimo',s18:'Zonas y horario',s19:'Revisa y paga',s20:'Métricas de la campaña',s21:'Cuenta en revisión',s22:'Recuperar contraseña',s23:'Inicio: primeros pasos',s24:'El pago no pasó',s25:'Detalle del viaje',s26:'Retiro enviado',s27:'Notificaciones',s28:'Referidos',s29:'Crear cuenta de anunciante',s30:'Sube tu anuncio',s31:'Campaña en revisión',s32:'Campañas',s33:'Pagos y facturas',s34:'Perfil de la empresa',s35:'Lucky Ride: tus ventas',s36:'Activar rayadito',s37:'Rayadito activado',s38:'Rayadito ya activado',s39:'Historial de ventas',s40:'Retirar ventas',s41:'Detalle de una promo',s42:'Todas las promos',s43:'Escribir el código',s44:'Retiro de ventas enviado',s45:'El POS no responde',e1:'Bienvenida',e2:'Contraseña cambiada',e3:'Retiro en camino',a1:'Entrar al panel',a2:'Resumen',a3:'Conductores y aprobación',a4:'Anuncios por aprobar',a5:'Retiros por aprobar',a6:'Tabletas y POS',a7:'Anunciantes',a8:'Ajustes'};
-const LINKS={
+const APPS={
+ chofer:{ids:['s01','s02','s22','s04','s03','s21','s23','s05','s06','s14','s07','s08','s45','s24','s09','s10','s25','s11','s12','s13','s26','s27','s28','s15','s35','s36','s43','s37','s38','s39','s40','s44','s42','s41'],groups:[['Entrar y registro',['s01','s02','s22','s04','s03','s21']],['Inicio',['s23','s05','s06','s14']],['Viajes',['s07','s08','s45','s24','s09','s10','s25']],['Ganancias',['s11','s12','s13','s26']],['Cuenta',['s27','s28','s15']],['Lucky Ride',['s35','s36','s43','s37','s38','s39','s40','s44']],['Promos',['s42','s41']]],start:'s01',home:'s05',title:'TripTap · App del chofer'},
+ anuncios:{ids:['s46','s29','s16','s49','s34','s33','s17','s50','s30','s18','s19','s31','s32','s47','s20','s48'],groups:[['Cuenta e inicio',['s46','s29','s16','s49','s34','s33']],['Nueva campaña',['s17','s50','s30','s18','s19','s31']],['Campañas y resultados',['s32','s47','s20','s48']]],start:'s46',home:'s16',title:'TripTap · App de anuncios'}
+};
+const CODE='2580';
+const N={s01:'Entrar con huella o rostro',s02:'Entrar con contraseña',s03:'Únete como conductor',s04:'Cambiar contraseña',s05:'Inicio del conductor',s06:'Vincular el POS del taxi',s07:'Nuevo viaje',s08:'Viaje en curso: paga en el POS',s09:'Viaje cobrado',s10:'Historial de viajes',s11:'Ganancias',s12:'Retirar dinero',s13:'Retiro bloqueado',s14:'Cuenta registrada',s15:'Perfil',s16:'Inicio del anunciante',s17:'Formato y presupuesto',s18:'Zonas y horario',s19:'Revisa y paga',s20:'Métricas de la campaña',s21:'Cuenta en revisión',s22:'Recuperar contraseña',s23:'Inicio: primeros pasos',s24:'El pago no pasó',s25:'Detalle del viaje',s26:'Retiro enviado',s27:'Notificaciones',s28:'Referidos',s29:'Crear cuenta de anunciante',s30:'Sube tu anuncio',s31:'Campaña en revisión',s32:'Campañas',s33:'Pagos y facturas',s34:'Perfil de la empresa',s35:'Lucky Ride: tus ventas',s36:'Activar rayadito',s37:'Rayadito activado',s38:'Rayadito ya activado',s39:'Historial de ventas',s40:'Retirar ventas',s41:'Detalle de una promo',s42:'Todas las promos',s43:'Escribir el código',s44:'Retiro de ventas enviado',s45:'El POS no responde',s46:'Entrar como anunciante',s47:'Detalle de la campaña',s48:'Anuncio con cambios',s49:'Notificaciones',s50:'Monto menor al mínimo',e1:'Bienvenida',e2:'Contraseña cambiada',e3:'Retiro en camino',a1:'Entrar al panel',a2:'Resumen',a3:'Conductores y aprobación',a4:'Anuncios por aprobar',a5:'Retiros por aprobar',a6:'Tabletas y POS',a7:'Anunciantes',a8:'Ajustes'};
+const LINKS=Object.assign({
  s01:[['Entrar con huella','s05'],['Entrar con contraseña','s02'],['Crear cuenta','s03'],['Olvidé mi clave','s22']],
  s02:[['.btn','s05'],['Entrar con huella','s01'],['Regístrate','s03'],['Olvidaste','s22'],['.bk','s01']],
  s22:[['Continuar','s02'],['.bk','s02']],
@@ -882,35 +954,69 @@ const LINKS={
  s44:[['Listo','s35'],['Ver historial','s39']],
  s42:[['20% en tu cambio','s41'],['.bk','back']],
  s41:[['.bk','s42']]
-};
-const CL='.btn,.btn2,.lnk,.row,.bn,.bk,.fld,.navl,.navp,.nav>div,.tabs>div,.qc span,.pill';
+},{
+ s46:[['.btn','s16'],['Crear cuenta','s29']],
+ s29:[['.btn','s16'],['Entrar','s46'],['.bk','s46']],
+ s16:[['Agregar','s18'],['Excursión Isla Saona','s47'],['.fab','s17']],
+ s49:[['Tu anuncio fue aprobado','s32'],['Te queda poco presupuesto','s47'],['Resumen de la semana','s20'],['Tu anuncio necesita un cambio','s48'],['Pago recibido','s33'],['Recomendación','s18'],['.bk','back']],
+ s34:[['Pagos y facturas','s33'],['Avisos de mis campañas','s49'],['Cerrar sesión','s46']],
+ s33:[['.bk','s34']],
+ s17:[['Escribir otro monto','s50'],['.btn','s30'],['.bk','s16']],
+ s50:[['.bk','s17']],
+ s30:[['.btn','s18'],['.bk','s17']],
+ s18:[['.btn','s19'],['.bk','s30']],
+ s19:[['.btn','s31'],['.bk','s18']],
+ s31:[['Ver mis campañas','s32']],
+ s32:[['Excursión Isla Saona','s47'],['.row','s20',true],['.fab','s17']],
+ s47:[['Ver resultados','s20'],['Cambiar el anuncio','s30'],['Zonas y horario','s18'],['Agregar dinero','s17'],['Duplicar','s17'],['.bk','s32']],
+ s48:[['Subir otro anuncio','s30']]
+});
+const appOf=id=>APPS.anuncios.ids.includes(id)?'anuncios':'chofer';
+const CL='.btn,.btn2,.lnk,.row,.bn,.bk,.fld,.navl,.navp,.nav>div,.tabs>div,.qc span,.pill,.qa,.fab';
 function find(ph,q,all){
  if(/^[.#\[]/.test(q))return all?[...ph.querySelectorAll(q)]:[ph.querySelector(q)].filter(Boolean);
  let best=null;for(const e of ph.querySelectorAll('*')){const t=e.textContent.replace(/\s+/g,'');if(!t.includes(q.replace(/\s+/g,'')))continue;
   const c=e.closest(CL);if(c&&ph.contains(c)){best=c;}else if(!best||best.contains(e))best=e;}
  return best?[best]:[];}
+const ALL=[...APPS.chofer.ids,...APPS.anuncios.ids];
 const phone=document.createElement('div');phone.id='phone';
 const stage=document.createElement('div');stage.id='stage';stage.appendChild(phone);
 const scr={};
-document.querySelectorAll('.ph').forEach(ph=>{if(!DRIVER.includes(ph.id)){ph.remove();return;}scr[ph.id]=ph;phone.appendChild(ph);});
+document.querySelectorAll('.ph').forEach(ph=>{if(!ALL.includes(ph.id)){ph.remove();return;}scr[ph.id]=ph;phone.appendChild(ph);});
 document.body.innerHTML='';document.body.appendChild(stage);
-let depth=0;
-function go(id){if(id==='back'){if(depth>0){depth--;history.back();}else show('s05');return;}depth++;location.hash=id;}
+let depth=0,cur=null;
+function go(id){if(id==='back'){if(depth>0){depth--;history.back();}else location.hash=APPS[appOf(cur)].home;return;}depth++;location.hash=id;}
 for(const id in scr){const ph=scr[id];const L=(LINKS[id]||[]).slice();
  if(ph.querySelector('.nav.nd')){L.push(['.nav.nd>div:nth-child(1)','s05'],['.nav.nd>div:nth-child(2)','s10'],['.nav.nd>div:nth-child(3)','s11'],['.navl','s35'],['.navp','s15']);}
+ else if(ph.querySelector('.nav')){L.push(['.nav>div:nth-child(1)','s16'],['.nav>div:nth-child(2)','s32'],['.navp','s34']);}
  for(const [q,t,all] of L){for(const e of find(ph,q,all)){if(e.dataset.go)continue;e.dataset.go=t;e.classList.add('hs');}}
- ph.addEventListener('click',ev=>{const h=ev.target.closest('[data-go]');if(h&&ph.contains(h)){go(h.dataset.go);return;}
+ const clk=ph.querySelector('.sb>*');if(clk){clk.classList.add('secret');}
+ ph.addEventListener('click',ev=>{if(ev.target.closest('.secret'))return;const h=ev.target.closest('[data-go]');if(h&&ph.contains(h)){go(h.dataset.go);return;}
   ph.classList.add('hint');clearTimeout(ph._t);ph._t=setTimeout(()=>ph.classList.remove('hint'),700);});}
-function show(id){if(!scr[id])id='s01';for(const k in scr)scr[k].classList.toggle('cur',k===id);
- document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('on',a.dataset.id===id));document.title='TripTap chofer · '+(N[id]||'');}
-window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
-// menu
+// secret: 5 taps on the clock
+let taps=0,tt;
+phone.addEventListener('click',ev=>{if(!ev.target.closest('.secret'))return;taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,2000);if(taps>=5){taps=0;openPad();}});
+const pad=document.createElement('div');pad.id='pad';
+pad.innerHTML='<div class="pt">Código de acceso</div><div class="pdots"><i></i><i></i><i></i><i></i></div><div class="perr"></div><div class="pkeys">'+[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>`<button data-k="${k}" ${k===''?'disabled':''}>${k}</button>`).join('')+'</div><button class="pcancel">Cancelar</button>';
+phone.appendChild(pad);let entry='';
+function draw(){pad.querySelectorAll('.pdots i').forEach((d,i)=>d.classList.toggle('on',i<entry.length));}
+function openPad(){entry='';draw();pad.querySelector('.perr').textContent='';pad.classList.add('open');}
+pad.addEventListener('click',ev=>{ev.stopPropagation();const b=ev.target.closest('button');if(!b)return;
+ if(b.classList.contains('pcancel')){pad.classList.remove('open');return;}
+ const k=b.dataset.k;if(k==='⌫'){entry=entry.slice(0,-1);}else if(k!==''&&entry.length<4){entry+=k;}draw();
+ if(entry.length===4){if(entry===CODE){pad.classList.remove('open');depth=0;const other=appOf(cur)==='chofer'?'anuncios':'chofer';location.hash=APPS[other].start;}
+  else{pad.querySelector('.perr').textContent='Código incorrecto';entry='';setTimeout(draw,250);}}});
 const mb=document.createElement('button');mb.id='mbtn';mb.textContent='Pantallas';
 const menu=document.createElement('nav');menu.id='menu';
-menu.innerHTML='<button id="mclose">Cerrar</button><div class="mh"><b>TripTap · App del chofer</b><span>Toca los botones para moverte. Aquí están todas las pantallas.</span></div>'+GROUPS.map(([g,ids])=>`<h4>${g}</h4>`+ids.map(i=>`<a data-id="${i}" href="#${i}">${N[i]}</a>`).join('')).join('');
+let menuApp=null;
+function buildMenu(app){if(menuApp===app)return;menuApp=app;const A=APPS[app];
+ menu.innerHTML='<button id="mclose">Cerrar</button><div class="mh"><b>'+A.title+'</b><span>Toca los botones para moverte. Aquí están todas las pantallas.</span></div>'+A.groups.map(([g,ids])=>`<h4>${g}</h4>`+ids.map(i=>`<a data-id="${i}" href="#${i}">${N[i]}</a>`).join('')).join('');}
 document.body.append(mb,menu);
 mb.onclick=()=>document.body.classList.toggle('mopen');
 menu.addEventListener('click',e=>{if(e.target.id==='mclose'){document.body.classList.remove('mopen');return;}if(e.target.dataset.id){depth=0;document.body.classList.remove('mopen');}});
+function show(id){if(!scr[id])id='s01';cur=id;for(const k in scr)scr[k].classList.toggle('cur',k===id);const app=appOf(id);buildMenu(app);
+ menu.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.id===id));document.title=APPS[app].title+' · '+(N[id]||'');}
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 function fit(){const w=innerWidth,h=innerHeight,pc=w>=900;document.body.classList.toggle('pc',pc);
  const aw=pc?w-320:w,ah=pc?h-48:h;const s=Math.min(aw/392,ah/844,pc?1.1:9);phone.style.transform=`scale(${s})`;
  phone.style.left=(pc?320+(aw-392*s)/2:(w-392*s)/2)+'px';phone.style.top=((pc?24:0)+(ah-844*s)/2)+'px';
