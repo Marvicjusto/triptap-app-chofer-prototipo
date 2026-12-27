@@ -983,7 +983,9 @@ const phone=document.createElement('div');phone.id='phone';
 const stage=document.createElement('div');stage.id='stage';stage.appendChild(phone);
 const scr={};
 document.querySelectorAll('.ph').forEach(ph=>{if(!ALL.includes(ph.id)){ph.remove();return;}scr[ph.id]=ph;phone.appendChild(ph);});
-document.body.innerHTML='';document.body.appendChild(stage);
+const gdefs=document.createElementNS('http://www.w3.org/2000/svg','svg');gdefs.setAttribute('width','0');gdefs.setAttribute('height','0');gdefs.style.position='absolute';
+document.querySelectorAll('defs').forEach(d=>gdefs.appendChild(d));
+document.body.innerHTML='';document.body.appendChild(gdefs);document.body.appendChild(stage);
 let depth=0,cur=null;
 function go(id){if(id==='back'){if(depth>0){depth--;history.back();}else location.hash=APPS[appOf(cur)].home;return;}depth++;location.hash=id;}
 for(const id in scr){const ph=scr[id];const L=(LINKS[id]||[]).slice();
