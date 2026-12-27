@@ -1188,7 +1188,7 @@ on('s18','.hop',o=>{const ph=P('s18');ph.querySelectorAll('.hop').forEach(x=>{co
   const hr=ph.querySelector('.row[data-hor]');hr.querySelector('.tx span').textContent='Todos los días · '+o.dataset.h;});});
 // ---- s49: paquete
 const EST={'500':['9,000','22','190 a 270',18],'1,000':['18,000','43','375 a 535',36],'1,500':['27,000','64','560 a 800',54]};
-function setPk(v){const ph=P('s49');ph.querySelectorAll('.pk3>div').forEach(d=>d.classList.toggle('on',d.querySelector('b').textContent.includes(v)));
+function setPk(v){const ph=P('s49');ph.querySelectorAll('.pk3>div').forEach(d=>d.classList.toggle('on',d.querySelector('b').textContent.replace('US$','').trim()===v));
  const a=+v.replace(',','');ph.querySelector('.big').innerHTML=`<small>US$</small>${v}<i>.00</i>`;
  const pct=a/3000*100;ph.querySelector('.trk i').style.width=pct+'%';ph.querySelector('.kn').style.left=pct+'%';
  const e=EST[v],bs=ph.querySelectorAll('.st3 b');bs[0].textContent=e[0];bs[1].textContent=e[1];bs[2].textContent=e[2];
