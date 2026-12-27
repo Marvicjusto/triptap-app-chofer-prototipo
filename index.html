@@ -1124,10 +1124,10 @@ const st=document.createElement('style');st.textContent=`
 .ph .pill{transition:background calc(.25s*var(--F)),border-color calc(.25s*var(--F)),color calc(.25s*var(--F))}
 .ph .sld .kn{transition:left calc(.45s*var(--F)) cubic-bezier(.3,.7,.2,1)}.ph .trk i{transition:width calc(.45s*var(--F)) cubic-bezier(.3,.7,.2,1)}
 .ph .tab .slot{transition:opacity calc(.6s*var(--F))}.ph .tab.empty .slot{opacity:0}
-.ph .pin{transition:opacity calc(.3s*var(--F)),transform calc(.3s*var(--F))}.ph .pin.off{opacity:0;transform:scale(.4)}
+.ph .pin{transition:opacity calc(.3s*var(--F)),transform calc(.3s*var(--F))}.ph .pin.off{opacity:0!important;transform:scale(.4)}
 .ph .prs{transform:scale(.97);filter:brightness(1.15)}
 .ph .btn,.ph .row,.ph .pk3>div,.ph .pill{transition:transform .12s,filter .12s}
-.ph .upb{height:6px;margin-top:10px}.ph .upb i{width:0;transition:width calc(2.4s*var(--F)) linear}
+.ph .upb{height:6px;margin:9px 0 9px}.ph .upb i{width:0;transition:width calc(2.4s*var(--F)) linear}
 .ph .btn.bio .ci{transition:background calc(.3s*var(--F))}
 .ph .btn.bio.scan .ci{animation:scn calc(.9s*var(--F)) ease-in-out infinite}
 @keyframes scn{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.5)}50%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
@@ -1160,7 +1160,7 @@ function s30reset(){const ph=P('s30');const t=ph.querySelector('.tab');t.classLi
  const row=[...ph.querySelectorAll('.row')].find(r=>r.textContent.includes('isla-saona')||r.dataset.up);row.dataset.up=1;
  row.querySelector('.tx').innerHTML='<b>Sube tu video</b><span>Toca para elegirlo</span>';row.querySelector('b.p').textContent='Subir';}
 on('s30','.row[data-up]',row=>{if(row.dataset.st==='go')return;row.dataset.st='go';
- const tx=row.querySelector('.tx');tx.innerHTML='<b>isla-saona.mp4</b><span>Subiendo…</span><div class="bar upb"><i></i></div>';row.querySelector('b.p').textContent='';
+ const tx=row.querySelector('.tx');tx.innerHTML='<b>isla-saona.mp4</b><div class="bar upb"><i></i></div>';row.querySelector('b.p').textContent='';
  requestAnimationFrame(()=>requestAnimationFrame(()=>{tx.querySelector('.upb i').style.width='100%';}));
  wait(2500,()=>{tx.innerHTML='<b>isla-saona.mp4</b><span>15 s · horizontal · listo</span>';row.querySelector('b.p').textContent='Cambiar';
   P('s30').querySelector('.tab').classList.remove('empty');row.dataset.st='';});});
