@@ -1110,5 +1110,103 @@ function fit(){const w=innerWidth,h=innerHeight,pc=w>=900;document.body.classLis
  phone.style.left=(pc?320+(aw-392*s)/2:(w-392*s)/2)+'px';phone.style.top=((pc?24:0)+(ah-844*s)/2)+'px';
  mb.style.top=pc?'':(((ah-844*s)/2)+12*s)+'px';}
 drawMenu();addEventListener('resize',fit);fit();show(location.hash.slice(1)||APPS[mode].start);
+/* ---------- interacciones reales de la app del anunciante ---------- */
+(function(){
+const F=/lento/.test(location.search)?6:1;            // ?v=lento: todo 6 veces mas lento (para grabar)
+document.documentElement.style.setProperty('--F',F);
+const st=document.createElement('style');st.textContent=`
+.ph .sw{transition:background calc(.25s*var(--F))}
+.ph .sw::after{right:auto;left:24px;transition:left calc(.25s*var(--F))}.ph .sw.x::after{left:4px}
+.ph .rad::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#9a6bff;transform:scale(0);transition:transform calc(.22s*var(--F))}
+.ph .rad.on::after{transform:scale(1)}.ph .rad{transition:border-color calc(.22s*var(--F))}
+.ph .opt{transition:background calc(.25s*var(--F))}
+.ph .pk3>div{transition:background calc(.25s*var(--F)),border-color calc(.25s*var(--F))}
+.ph .pill{transition:background calc(.25s*var(--F)),border-color calc(.25s*var(--F)),color calc(.25s*var(--F))}
+.ph .sld .kn{transition:left calc(.45s*var(--F)) cubic-bezier(.3,.7,.2,1)}.ph .trk i{transition:width calc(.45s*var(--F)) cubic-bezier(.3,.7,.2,1)}
+.ph .tab .slot{transition:opacity calc(.6s*var(--F))}.ph .tab.empty .slot{opacity:0}
+.ph .pin{transition:opacity calc(.3s*var(--F)),transform calc(.3s*var(--F))}.ph .pin.off{opacity:0;transform:scale(.4)}
+.ph .prs{transform:scale(.97);filter:brightness(1.15)}
+.ph .btn,.ph .row,.ph .pk3>div,.ph .pill{transition:transform .12s,filter .12s}
+.ph .upb{height:6px;margin-top:10px}.ph .upb i{width:0;transition:width calc(2.4s*var(--F)) linear}
+.ph .btn.bio .ci{transition:background calc(.3s*var(--F))}
+.ph .btn.bio.scan .ci{animation:scn calc(.9s*var(--F)) ease-in-out infinite}
+@keyframes scn{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.5)}50%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
+.ph .btn.bio.okk{background:#2fbf74}.ph .btn.bio.okk .ci{background:rgba(255,255,255,.25)}
+.ph .spn{width:20px;height:20px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spn calc(.8s*var(--F)) linear infinite;margin-right:10px}
+@keyframes spn{to{transform:rotate(360deg)}}
+.ph .btn.paid{background:#2fbf74}
+.ph .hsh{position:absolute;inset:0;z-index:7;background:rgba(3,2,8,.62);opacity:0;pointer-events:none;transition:opacity calc(.3s*var(--F))}
+.ph .hsh.on{opacity:1;pointer-events:auto}
+.ph .hst{position:absolute;left:0;right:0;bottom:0;z-index:8;background:#14111f;border-radius:28px 28px 0 0;padding:16px 16px 34px;box-shadow:0 -20px 40px rgba(0,0,0,.5);transform:translateY(105%);transition:transform calc(.35s*var(--F)) cubic-bezier(.3,.7,.2,1)}
+.ph .hst.on{transform:none}
+.ph .hst h3{font:800 20px var(--hd);margin:4px 0 8px}
+`;document.head.appendChild(st);
+const CHK='<svg viewBox="0 0 24 24" style="width:26px;height:26px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const wait=(ms,f)=>setTimeout(f,ms*F);
+const P=id=>scr[id];
+function count(el,to,txt){el.textContent=txt;}
+// toque: se ve presionado
+phone.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.row,.pk3>div,.pill');if(!b)return;b.classList.add('prs');setTimeout(()=>b.classList.remove('prs'),160);},true);
+function on(id,sel,fn){const ph=P(id);if(!ph)return;ph.addEventListener('click',ev=>{const t=ev.target.closest(sel);if(!t||!ph.contains(t))return;ev.stopPropagation();ev.preventDefault();fn(t,ev);},true);}
+// ---- s46: entrar con huella
+let busy=false;
+on('s46','.btn.bio',b=>{if(busy)return;busy=true;b.classList.add('scan');
+ wait(1100,()=>{b.classList.remove('scan');b.classList.add('okk');b.querySelector('.ci').innerHTML=CHK;
+  wait(650,()=>{busy=false;go('s16');});});});
+// ---- s48: elegir objetivo
+on('s48','.opt',r=>{P('s48').querySelectorAll('.opt').forEach(o=>{const y=o===r;o.classList.toggle('on',y);o.querySelector('.rad').classList.toggle('on',y);});});
+// ---- s30: subir el video
+function s30reset(){const ph=P('s30');const t=ph.querySelector('.tab');t.classList.add('empty');
+ const row=[...ph.querySelectorAll('.row')].find(r=>r.textContent.includes('isla-saona')||r.dataset.up);row.dataset.up=1;
+ row.querySelector('.tx').innerHTML='<b>Sube tu video</b><span>Toca para elegirlo</span>';row.querySelector('b.p').textContent='Subir';}
+on('s30','.row[data-up]',row=>{if(row.dataset.st==='go')return;row.dataset.st='go';
+ const tx=row.querySelector('.tx');tx.innerHTML='<b>isla-saona.mp4</b><span>Subiendo…</span><div class="bar upb"><i></i></div>';row.querySelector('b.p').textContent='';
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{tx.querySelector('.upb i').style.width='100%';}));
+ wait(2500,()=>{tx.innerHTML='<b>isla-saona.mp4</b><span>15 s · horizontal · listo</span>';row.querySelector('b.p').textContent='Cambiar';
+  P('s30').querySelector('.tab').classList.remove('empty');row.dataset.st='';});});
+// ---- s18: zonas y horario
+function s18reset(){const ph=P('s18');
+ const pins=[...ph.querySelectorAll('div[style*="mapa-zonas"]>i')];
+ for(let k=0;k<pins.length;k++)pins[k].classList.add('pin','off');
+ const rows=[...ph.querySelectorAll('.row')].filter(r=>r.querySelector('.sw'));
+ rows.forEach((r,i)=>{r.querySelector('.sw').classList.add('x');r.dataset.z=i;});
+ if(!ph.querySelector('.hsh')){
+  const sh=document.createElement('div');sh.className='hsh';const se=document.createElement('div');se.className='hst';
+  se.innerHTML='<span class="grab"></span><h3>¿A qué hora sale?</h3>'+[['De día','7:00 a. m. a 7:00 p. m.'],['De noche','7:00 p. m. a 11:00 p. m.'],['Día y noche','7:00 a. m. a 11:00 p. m.']].map(([a,b])=>`<div class="row opt hop" data-h="${b}">${'<span class="ic a"></span>'}<div class="tx"><b>${a}</b><span>${b}</span></div><span class="rad"></span></div>`).join('');
+  se.querySelectorAll('.ic').forEach(e=>e.remove());
+  ph.append(sh,se);}
+ ph.querySelector('.hsh').classList.remove('on');ph.querySelector('.hst').classList.remove('on');
+ ph.querySelectorAll('.hop').forEach(o=>{o.classList.remove('on');o.querySelector('.rad').classList.remove('on');});
+ const hr=[...ph.querySelectorAll('.row')].find(r=>r.textContent.includes('Horario'));hr.dataset.hor=1;
+ hr.querySelector('.tx span').textContent='Elige a qué hora';}
+on('s18','.row[data-z]',r=>{const s=r.querySelector('.sw');s.classList.toggle('x');const i=+r.dataset.z;
+ const pins=[...P('s18').querySelectorAll('i.pin')];[pins[2*i],pins[2*i+1]].forEach(p=>p&&p.classList.toggle('off',s.classList.contains('x')));});
+on('s18','.row[data-hor]',()=>{const ph=P('s18');ph.querySelector('.hsh').classList.add('on');ph.querySelector('.hst').classList.add('on');});
+on('s18','.hsh',()=>{const ph=P('s18');ph.querySelector('.hsh').classList.remove('on');ph.querySelector('.hst').classList.remove('on');});
+on('s18','.hop',o=>{const ph=P('s18');ph.querySelectorAll('.hop').forEach(x=>{const y=x===o;x.classList.toggle('on',y);x.querySelector('.rad').classList.toggle('on',y);});
+ wait(450,()=>{ph.querySelector('.hsh').classList.remove('on');ph.querySelector('.hst').classList.remove('on');
+  const hr=ph.querySelector('.row[data-hor]');hr.querySelector('.tx span').textContent='Todos los días · '+o.dataset.h;});});
+// ---- s49: paquete
+const EST={'500':['9,000','22','190 a 270',18],'1,000':['18,000','43','375 a 535',36],'1,500':['27,000','64','560 a 800',54]};
+function setPk(v){const ph=P('s49');ph.querySelectorAll('.pk3>div').forEach(d=>d.classList.toggle('on',d.querySelector('b').textContent.includes(v)));
+ const a=+v.replace(',','');ph.querySelector('.big').innerHTML=`<small>US$</small>${v}<i>.00</i>`;
+ const pct=a/3000*100;ph.querySelector('.trk i').style.width=pct+'%';ph.querySelector('.kn').style.left=pct+'%';
+ const e=EST[v],bs=ph.querySelectorAll('.st3 b');bs[0].textContent=e[0];bs[1].textContent=e[1];bs[2].textContent=e[2];
+ const h=[...ph.querySelectorAll('p.hint')].find(p=>p.textContent.includes('por día'));if(h)h.textContent=`Unos US$ ${e[3]} por día. Es un estimado, no una promesa.`;}
+on('s49','.pk3>div',d=>setPk(d.querySelector('b').textContent.replace('US$','').trim()));
+on('s49','.pill',p=>{P('s49').querySelectorAll('.pill').forEach(x=>x.classList.toggle('on',x===p));});
+// ---- s19: pagar
+on('s19','.btn',b=>{if(b.dataset.st)return;b.dataset.st=1;b.dataset.h=b.innerHTML;b.innerHTML='<span class="spn"></span>Procesando…';
+ wait(1500,()=>{b.classList.add('paid');b.innerHTML=CHK.replace('26px;height:26px','22px;height:22px;margin-right:8px')+'Pago aprobado';
+  wait(700,()=>{go('s31');});});});
+function s19reset(){const b=P('s19').querySelector('.btn');if(b.dataset.h){b.innerHTML=b.dataset.h;}b.classList.remove('paid');delete b.dataset.st;}
+function s46reset(){const b=P('s46').querySelector('.btn.bio');if(!b.dataset.h)b.dataset.h=b.querySelector('.ci').innerHTML;b.classList.remove('scan','okk');b.querySelector('.ci').innerHTML=b.dataset.h;busy=false;}
+function s48reset(){P('s48').querySelectorAll('.opt').forEach(o=>{o.classList.remove('on');o.querySelector('.rad').classList.remove('on');});}
+function s49reset(){setPk('1,000');}
+const R={s46:s46reset,s48:s48reset,s30:s30reset,s18:s18reset,s49:s49reset,s19:s19reset};
+function rs(){const id=location.hash.slice(1);if(R[id])R[id]();}
+addEventListener('hashchange',rs);rs();
+})();
+
 })();
 </script></body></html>
