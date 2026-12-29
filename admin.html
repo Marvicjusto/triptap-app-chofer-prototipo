@@ -27,7 +27,7 @@ svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-l
 h1{font:800 32px/1.15 var(--hd);letter-spacing:-.02em}
 .sub{color:var(--mute);font-size:16px;line-height:1.45;margin-top:8px}
 .tools{display:flex;gap:16px;align-items:center}
-.srch{display:flex;align-items:center;gap:12px;height:48px;width:320px;padding:0 20px;border-radius:24px;border:1.5px solid rgba(255,255,255,.14);color:var(--dim);font-size:15px}
+.srch{white-space:nowrap;display:flex;align-items:center;gap:12px;height:48px;width:320px;padding:0 20px;border-radius:24px;border:1.5px solid rgba(255,255,255,.14);color:var(--dim);font-size:15px}
 .srch svg{width:20px;height:20px}
 .bell{position:relative;width:48px;height:48px;display:grid;place-items:center;color:#d8d4f0}
 .bell i{position:absolute;right:8px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 3px var(--bg)}
@@ -54,8 +54,8 @@ th{text-align:left;font:700 12px Figtree;letter-spacing:.12em;text-transform:upp
 td{padding:0 16px;height:64px;border-bottom:1px solid var(--line);font-size:16px;vertical-align:middle;white-space:nowrap}
 th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding-right:0}
 td .who{display:flex;gap:12px;align-items:center;font-weight:700}
-tr.sel td{background:linear-gradient(90deg,rgba(122,77,255,.16),rgba(122,77,255,.05))}
-tr.sel td:first-child{box-shadow:inset 3px 0 0 #9a6bff;padding-left:16px}
+tr.sel td{background:rgba(122,77,255,.13)}
+tr.sel td:first-child{box-shadow:inset 3px 0 0 #9a6bff}
 .st{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700}.st::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 .r{text-align:right}
 .num{font:700 17px var(--hd);letter-spacing:-.01em}
@@ -99,17 +99,18 @@ LG.Independiente=LG.Independiente.replace('#CAR#',s('car'));
 const BK={Popular:['popular','Banco Popular'],Banreservas:['banreservas','Banreservas']};
 const bank=(k,n)=>`<span class="chip" style="gap:12px"><span class="bk"><img src="img/bancos/${BK[k][0]}.png"></span>${BK[k][1]} <span class="m">•••• ${n}</span></span>`;
 const VISA=`<span class="cc"><img src="img/logos/visa.svg" style="width:40px;height:40px"></span>`;
-const AMEX=`<span class="cc" style="background:#1f72cd"><img src="img/logos/amex-w.svg" style="width:30px;height:30px"></span>`;
+const AMEX=`<span class="cc" style="background:#1f72cd;overflow:hidden"><img src="img/logos/amex-w.svg" style="width:46px;height:46px"></span>`;
 const NAV=[['grid','Resumen','a2'],['users','Conductores','a3',2],['ads','Anuncios','a4',3],['wallet','Retiros','a5',7],['monitor','Tabletas y POS','a6'],['building','Anunciantes','a7'],['settings','Ajustes','a8']];
 const SD=on=>`<div class="sd"><img class="wm" src="img/wordmark.png"><div class="tag">ADMINISTRADOR</div>${NAV.map(([i,l,g,n])=>`<a class="${on==l?'on':''}" data-go="${g}">${s(i)}${l}${n?`<b>${n}</b>`:''}</a>`).join('')}<div class="me"><div class="av">JR</div><div><b>Julia Rosario</b><span>Operaciones</span></div><span class="out" data-go="a1">${s('logout')}</span></div></div>`;
-const HD=(t,sub)=>`<div class="hd"><div><h1>${t}</h1><p class="sub">${sub}</p></div><div class="tools"><div class="srch">${s('search')}Buscar conductor, tableta o campaña</div><div class="bell">${s('bell')}<i></i></div></div></div>`;
+const HD=(t,sub)=>`<div class="hd"><div><h1>${t}</h1><p class="sub">${sub}</p></div><div class="tools"><div class="srch">${s('search')}Buscar conductor o tableta</div><div class="bell">${s('bell')}<i></i></div></div></div>`;
 const S={};const add=(id,h)=>S[id]=h;
 const TAB=(w,big)=>`<div class="tab" style="width:${w}px"><img src="img/tablet.webp"><div class="slot"><img src="img/ad-saona.jpg"><div class="adt" ${big?'':'style="transform:scale(.62);transform-origin:0 0"'}><b>CORAL TOURS</b><span>Isla Saona</span><em>Todo incluido · desde US$ 89</em></div><img class="qr" src="img/lucky/qr.svg"></div></div>`;
 
 /* a1 entrar */
-add('a1',`<div style="flex:1;position:relative;background:url(img/mapa.jpg) center/cover;overflow:hidden">
- <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,6,15,.35),rgba(7,6,15,.75) 70%,rgba(7,6,15,1))"></div>
- ${[[34,40],[42,50],[50,58],[58,66],[46,36],[55,46],[62,54],[40,62],[66,40]].map(([x,y],k)=>`<i class="dot ${k==6?'r':''}" style="left:${x}%;top:${y}%"></i>`).join('')}
+add('a1',`<div style="position:absolute;inset:0;width:62%;background:url(img/mapa.jpg) center/cover"></div>
+ <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,6,15,.3) 0%,rgba(7,6,15,.55) 40%,rgba(7,6,15,.97) 61%,rgba(7,6,15,0) 80%)"></div>
+ <div style="flex:1;position:relative">
+ ${[[34,40],[42,50],[50,58],[58,66],[46,36],[55,46],[62,54],[40,62],[66,40]].map(([x,y],k)=>`<i class="dot ${k==6?'r':''}" style="left:${x*.85}%;top:${y}%"></i>`).join('')}
  <div style="position:absolute;left:64px;bottom:64px"><img src="img/wordmark.png" style="height:48px;display:block"><p style="font:800 40px/1.15 var(--hd);letter-spacing:-.02em;margin-top:24px;max-width:520px">Toda la red de taxis y tabletas en <span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">un solo lugar.</span></p><span style="font-size:12px;color:rgba(255,255,255,.55);display:block;margin-top:24px">Mapa © OpenStreetMap</span></div>
 </div>
 <div style="width:560px;padding:0 80px;display:flex;flex-direction:column;justify-content:center">
@@ -123,9 +124,9 @@ add('a1',`<div style="flex:1;position:relative;background:url(img/mapa.jpg) cent
 
 /* a2 resumen */
 const chart=(w,h,id)=>`<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:${h}px;overflow:visible"><defs><linearGradient id="l${id}" x1="0" x2="1"><stop offset="0" stop-color="#f058fb"/><stop offset=".55" stop-color="#a77bff"/><stop offset="1" stop-color="#4dbafd"/></linearGradient><linearGradient id="f${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8b5cff" stop-opacity=".32"/><stop offset="1" stop-color="#8b5cff" stop-opacity="0"/></linearGradient></defs>
- <path d="M0 ${h*.82} C${w*.06} ${h*.78} ${w*.1} ${h*.74} ${w*.15} ${h*.76} S${w*.24} ${h*.62} ${w*.3} ${h*.6} S${w*.38} ${h*.66} ${w*.44} ${h*.54} S${w*.54} ${h*.4} ${w*.6} ${h*.45} S${w*.7} ${h*.34} ${w*.76} ${h*.3} S${w*.86} ${h*.24} ${w*.92} ${h*.16} S${w*.98} ${h*.12} ${w} ${h*.1} V${h} H0Z" fill="url(#f${id})"/>
+ <path d="M0 ${h*.82} C${w*.06} ${h*.78} ${w*.1} ${h*.74} ${w*.15} ${h*.76} S${w*.24} ${h*.62} ${w*.3} ${h*.6} S${w*.38} ${h*.66} ${w*.44} ${h*.54} S${w*.54} ${h*.4} ${w*.6} ${h*.45} S${w*.7} ${h*.34} ${w*.76} ${h*.3} S${w*.86} ${h*.24} ${w*.92} ${h*.16} S${w*.98} ${h*.12} ${w} ${h*.1} V${h} H0Z" fill="url(#f${id})" stroke="none"/>
  <path d="M0 ${h*.82} C${w*.06} ${h*.78} ${w*.1} ${h*.74} ${w*.15} ${h*.76} S${w*.24} ${h*.62} ${w*.3} ${h*.6} S${w*.38} ${h*.66} ${w*.44} ${h*.54} S${w*.54} ${h*.4} ${w*.6} ${h*.45} S${w*.7} ${h*.34} ${w*.76} ${h*.3} S${w*.86} ${h*.24} ${w*.92} ${h*.16} S${w*.98} ${h*.12} ${w} ${h*.1}" fill="none" stroke="url(#l${id})" stroke-width="3"/>
- <circle cx="${w}" cy="${h*.1}" r="10" fill="#4dbafd" opacity=".3"/><circle cx="${w}" cy="${h*.1}" r="5" fill="#fff"/></svg>`;
+ <circle cx="${w}" cy="${h*.1}" r="10" fill="#4dbafd" opacity=".3" stroke="none"/><circle cx="${w}" cy="${h*.1}" r="5" fill="#fff" stroke="none"/></svg>`;
 add('a2',`${SD('Resumen')}<div class="mn">${HD('Resumen','Hoy, martes 29 de diciembre · Punta Cana')}
  <div style="display:flex;gap:48px;margin-top:32px;flex:1;min-height:0">
   <div style="flex:1;min-width:0;display:flex;flex-direction:column">
@@ -133,8 +134,8 @@ add('a2',`${SD('Resumen')}<div class="mn">${HD('Resumen','Hoy, martes 29 de dici
     <div style="flex:none"><div class="lbl">Ingresos por anuncios · hoy</div><div class="hero" style="margin-top:16px">US$ 1,240</div><div class="sh g" style="margin-top:16px">${s('trend')}+US$ 96 que ayer</div></div>
     <div style="flex:1;min-width:0;padding-bottom:8px">${chart(420,128,'a')}<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-top:8px"><span>30 nov</span><span>15 dic</span><span>Hoy</span></div></div>
    </div>
-   <div style="display:flex;justify-content:space-between;margin-top:32px;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-    ${[['tablet','c','64','de 80 tabletas encendidas'],['car','p','412','viajes hoy'],['eye','b','28,940','anuncios vistos hoy'],['ads','v','18','campañas activas']].map(([i,c,v,l])=>`<div style="display:flex;gap:16px;align-items:center">${gl(i,c)}<div><b class="mid">${v}</b><div style="font-size:14px;color:var(--mute);margin-top:6px">${l}</div></div></div>`).join('')}
+   <div style="display:flex;gap:16px;margin-top:32px;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    ${[['tablet','c','64','de 80 tabletas'],['car','p','412','viajes'],['eye','b','28,940','anuncios vistos'],['ads','v','18','campañas activas']].map(([i,c,v,l])=>`<div style="display:flex;gap:16px;align-items:center;flex:1">${gl(i,c)}<div><b class="mid">${v}</b><div style="font-size:14px;color:var(--mute);margin-top:6px;white-space:nowrap">${l}</div></div></div>`).join('')}
    </div>
    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px"><div class="lbl">Taxis encendidos ahora</div><span class="sh m" style="font-size:14px"><i style="width:8px;height:8px;border-radius:50%;background:var(--red)"></i>4 sin conexión</span></div>
    <div style="flex:1;margin-top:16px;border-radius:16px;position:relative;overflow:hidden;background:url(img/mapa-zonas.jpg) center/cover">
@@ -145,10 +146,10 @@ add('a2',`${SD('Resumen')}<div class="mn">${HD('Resumen','Hoy, martes 29 de dici
   <div style="width:360px;flex:none">
    <div class="lbl">Para revisar hoy</div>
    <div style="margin-top:8px">
-   ${[['ads','v','3 anuncios por aprobar','El más viejo lleva 5 horas','a4'],['users','a','2 conductores en revisión','A uno le falta la matrícula','a3'],['wallet','g','7 retiros por aprobar','US$ 3,420 en total','a5'],['wifioff','rd','4 tabletas sin conexión','Más de 3 horas sin señal','a6']].map(([i,c,b,d,g])=>`<div class="row lk" data-go="${g}" style="padding:20px 0">${gl(i,c)}<div class="tx"><b>${b}</b><span>${d}</span></div><span class="m">${s('chev')}</span></div>`).join('')}
+   ${[['ads','v','3 anuncios por aprobar','El más viejo lleva 5 horas','a4'],['users','a','2 conductores en revisión','A uno le falta la matrícula','a3'],['wallet','g','7 retiros por aprobar','US$ 3,341.50 en total','a5'],['wifioff','rd','4 tabletas sin conexión','Más de 3 horas sin señal','a6']].map(([i,c,b,d,g])=>`<div class="row lk" data-go="${g}" style="padding:20px 0">${gl(i,c)}<div class="tx"><b>${b}</b><span>${d}</span></div><span class="m">${s('chev')}</span></div>`).join('')}
    </div>
    <div class="lbl" style="margin-top:32px">Lucky Ride · hoy</div>
-   <div style="display:flex;align-items:center;gap:16px;margin-top:16px"><img src="img/lucky/logo.png" style="height:40px"><div><b class="mid">46</b><div style="font-size:14px;color:var(--mute);margin-top:6px">tarjetas activadas por choferes</div></div></div>
+   <div style="display:flex;align-items:center;gap:16px;margin-top:16px"><img src="img/lucky/logo.png" style="height:40px"><div><b class="mid">46</b><div style="font-size:14px;color:var(--mute);margin-top:6px">tarjetas activadas por conductores</div></div></div>
   </div>
  </div>
 </div>`);
@@ -177,14 +178,15 @@ add('a4',`${SD('Anuncios')}<div class="mn">${HD('Anuncios por aprobar','3 espera
   </div>
   <div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center">
    <div class="lbl" style="align-self:flex-start">Así se ve en la tableta del taxi</div>
-   <div style="margin-top:24px">${TAB(470,1)}</div>
-   <div style="display:flex;gap:24px;margin-top:24px;font-size:14px;color:var(--mute)"><span class="chip">${s('play')}15 segundos</span><span class="chip">${s('qr')}QR abre WhatsApp</span></div>
+   <div style="margin-top:auto">${TAB(500,1)}</div>
+   <div style="display:flex;gap:24px;margin-top:24px;font-size:14px;color:var(--mute)"><span class="chip">${s('play')}15 segundos</span><span class="chip">${s('qr')}QR abre WhatsApp</span></div><div style="margin-bottom:auto"></div>
   </div>
   <div style="width:328px;flex:none;display:flex;flex-direction:column">
    <b style="font:800 24px var(--hd)">Excursión Isla Saona</b><div style="font-size:14px;color:var(--mute);margin-top:4px">Coral Tours · RNC 1-31-12345-6</div>
    <div style="margin-top:16px">${[['Paquete','US$ 1,000 · 18,000 vistas'],['Zonas','Bávaro, Punta Cana, PUJ'],['Fechas','2 al 30 de enero'],['Pagado',`${VISA}•••• 4242`]].map(([l,v])=>`<div class="kv"><span>${l}</span><b>${v}</b></div>`).join('')}</div>
    <div class="lbl" style="margin-top:24px">Revisión automática</div>
    <div style="margin-top:8px">${[['Horizontal 16:9'],['15 s · entre 10 y 30 s'],['1920 × 1080 · 18 MB']].map(([t])=>`<div style="display:flex;gap:12px;align-items:center;padding:8px 0;font-size:15px;font-weight:600"><span class="g">${s('check')}</span>${t}</div>`).join('')}</div>
+   <div style="display:flex;gap:12px;align-items:center;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)">${gl('cal','c','s')}<span>Al aprobarlo sale el <b style="color:var(--ink)">2 de enero</b> en 64 tabletas.</span></div>
    <div style="margin-top:auto;display:flex;flex-direction:column;gap:16px"><div class="btn">${s('check')}Aprobar y publicar</div><div class="btn2">Devolver con cambios</div></div>
   </div>
  </div>
@@ -195,7 +197,7 @@ const RT=[['Carlos Peña','Viajes','Popular','4821','1,000.00',1],['José Santan
 const ORI={Viajes:`<span class="chip">${gl('car','p','s')}Viajes</span>`,Lucky:`<span class="chip"><img src="img/lucky/logo.png" style="height:28px">Ventas</span>`};
 add('a5',`${SD('Retiros')}<div class="mn">${HD('Retiros por aprobar','Llegan a la cuenta del conductor en 1 a 2 días hábiles después de aprobarlos')}
  <table style="margin-top:24px"><tr><th style="width:56px"><span class="chk on" style="display:inline-grid">${s('check')}</span></th><th>Conductor</th><th>De dónde sale</th><th>Cuenta registrada</th><th>Pedido</th><th class="r">Monto</th></tr>
- ${RT.map(([n,o,b,c,v,on],k)=>`<tr class="${on?'':''}"><td><span class="chk ${on?'on':''}">${on?s('check'):''}</span></td><td><b>${n}</b></td><td>${ORI[o]}</td><td>${bank(b,c)}</td><td class="m">Hoy, ${9+k}:${k%2?'40':'15'} a. m.</td><td class="r num">US$ ${v}</td></tr>`).join('')}</table>
+ ${RT.map(([n,o,b,c,v,on],k)=>`<tr class="${on?'':''}"><td><span class="chk ${on?'on':''}">${on?s('check'):''}</span></td><td><b>${n}</b></td><td>${ORI[o]}</td><td>${bank(b,c)}</td><td class="m">Hoy, ${['8:15 a. m.','8:40 a. m.','9:05 a. m.','9:50 a. m.','10:20 a. m.','11:10 a. m.','11:45 a. m.'][k]}</td><td class="r num">US$ ${v}</td></tr>`).join('')}</table>
  <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;padding-top:24px;border-top:1px solid var(--line)">
   <div><span class="lbl">5 seleccionados</span><div class="big" style="margin-top:12px">US$ 3,003.50</div></div>
   <div style="display:flex;gap:16px"><div class="btn2">Rechazar</div><div class="btn">${s('check')}Aprobar 5 retiros</div></div>
@@ -210,7 +212,7 @@ add('a6',`${SD('Tabletas y POS')}<div class="mn">${HD('Tabletas y POS','Cada tax
  <div style="flex:1;min-width:0"><table><tr><th>Tableta</th><th>Conductor</th><th>Estado</th><th>Última señal</th><th class="r">Anuncios hoy</th></tr>
  ${TB.map(([t,p,c,st,cl,ls,an],k)=>`<tr class="${k==1?'sel':''}"><td><b>${t}</b><div style="font-size:13px;margin-top:2px" class="${p=='Sin POS'?'a':'m'}">${p=='—'?'Sin POS':p}</div></td><td>${c}</td><td><span class="st ${cl}">${st}</span></td><td class="${cl=='rd'?'rd':'m'}">${ls}</td><td class="r num">${an}</td></tr>`).join('')}</table></div>
  <div style="width:336px;flex:none;border-left:1px solid var(--line);padding:16px 0 0 40px;display:flex;flex-direction:column">
-  <div style="opacity:.55;filter:grayscale(.6)">${TAB(296,0)}</div>
+  <div class="lbl" style="margin-bottom:16px">Lo último que mostró</div><div style="opacity:.55;filter:grayscale(.6)">${TAB(296,0)}</div>
   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px"><b style="font:800 24px var(--hd)">TT-0133</b><span class="st rd">Sin conexión</span></div>
   <div style="margin-top:8px">${[['Conductor','Ana Féliz'],['Última señal','Hace 3 h 20 min'],['Último lugar','Bávaro']].map(([l,v])=>`<div class="kv"><span>${l}</span><b>${v}</b></div>`).join('')}</div>
   <div style="margin-top:auto;display:flex;flex-direction:column;gap:16px"><div class="btn2">${s('refresh')}Reiniciar tableta</div><div class="btn">${s('phone')}Llamar a Ana</div></div>
@@ -233,20 +235,20 @@ const F=(l,v,d,sw)=>`<div class="fld" style="margin-top:24px"><div class="l">${l
 add('a8',`${SD('Ajustes')}<div class="mn">${HD('Ajustes','Reglas de las apps de conductores y anunciantes')}
  <div style="display:flex;gap:64px;margin-top:32px">
   <div style="flex:1">
-   <div style="display:flex;gap:12px;align-items:center">${gl('car','p','s')}<span class="lbl">Conductores</span></div>
+   <div style="display:flex;gap:12px;align-items:center;height:40px">${gl('car','p','s')}<span class="lbl">Conductores</span></div>
    ${F('Mínimo para retirar','US$ 5.00','Con menos, la app no deja retirar y dice cuánto falta.')}
    ${F('Pago por anuncio visto completo','US$ 0.05','Lo que gana el conductor cada vez que un anuncio se ve completo.')}
    ${F('Días para que llegue el retiro','1 a 2 días hábiles','Se le dice al conductor cuando pide el retiro.')}
   </div>
   <div style="flex:1">
-   <div style="display:flex;gap:12px;align-items:center">${gl('ads','b','s')}<span class="lbl">Anunciantes</span></div>
+   <div style="display:flex;gap:12px;align-items:center;height:40px">${gl('ads','b','s')}<span class="lbl">Anunciantes</span></div>
    ${F('Paquetes de campaña','US$ 500 · 1,000 · 1,500','US$ 500 es el mínimo. La app no deja pagar menos.')}
    ${F('Video del anuncio','Horizontal, de 10 a 30 s','La revisión automática devuelve el que no cumple.')}
    ${F('Revisar antes de publicar','Sí, siempre','Cada anuncio pasa por Anuncios por aprobar antes de salir.',1)}
   </div>
   <div style="flex:1">
-   <div style="display:flex;gap:12px;align-items:center"><img src="img/lucky/logo.png" style="height:32px"></div>
-   ${F('Ganancia por tarjeta activada','US$ 2.00','Lo que gana el chofer por cada Rasca y Gana que activa.')}
+   <div style="display:flex;gap:12px;align-items:center;height:40px"><img src="img/lucky/logo.png" style="height:32px"></div>
+   ${F('Ganancia por tarjeta activada','US$ 2.00','Lo que gana el conductor por cada Rasca y Gana que activa.')}
    ${F('Mínimo para retirar ventas','US$ 5.00','Las ventas de Lucky Ride se retiran aparte de los viajes.')}
   </div>
  </div>
